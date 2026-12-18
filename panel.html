@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<style>
+  :root { color-scheme: light dark; --line: #8884; --blue: #1a73e8; --muted: #999;
+    --bg: light-dark(#fff, #1a1a1a); --row: light-dark(#f2f2f2, #242424);
+    --win: light-dark(#0284c7, #3b9fe0); --lose: light-dark(#e11d48, #f43f5e); --route: light-dark(#16a34a, #5aab5a); --loopwin: light-dark(#9333ea, #8b5cf6); }
+  [hidden] { display: none !important; }
+  html, body { height: 100%; }
+  body { background: var(--bg); margin: 0; padding: 12px; box-sizing: border-box; display: flex; flex-direction: column; font: 16px/1.4 system-ui, sans-serif; }
+  #query { font-size: 1.7em; font-weight: 600; min-height: 1.4em; margin-bottom: 8px; }
+  #list { flex: 1; min-height: 0; overflow-y: auto; }
+  #list .card { margin-bottom: 14px; }
+  #list .head { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: 8px; padding: 6px 4px; background: var(--bg); font-weight: 600; }
+  #list .head .sub { color: var(--muted); font-weight: 400; }
+  #list .head .num { margin-left: auto; color: var(--muted); font-weight: 400; font-size: .85em; }
+  #list .ball { width: .5em; height: .5em; border-radius: 50%; flex: none; }
+  #list .row { display: flex; align-items: baseline; gap: 14px; padding: 8px 12px; margin-top: 3px; background: var(--row); border-radius: 3px; }
+  #list .card .row:nth-child(2) { border-top-left-radius: 10px; border-top-right-radius: 10px; }
+  #list .move { flex: none; font-size: .9em; white-space: nowrap; }
+  #list .arrow { color: var(--muted); margin: 0 2px; }
+  #list .words { flex: 1; font-weight: 600; word-break: break-all; }
+  #list .pair { color: var(--muted); font-weight: 400; }
+  #list .plus { color: var(--muted); font-weight: 400; margin-left: 8px; cursor: pointer; }
+  #list .plus:hover { color: var(--blue); }
+  .win { color: var(--win); } .lose { color: var(--lose); } .route { color: var(--route); } .loopwin { color: var(--loopwin); }
+  .ball.win { background: var(--win); } .ball.lose { background: var(--lose); } .ball.route { background: var(--route); } .ball.removed { background: var(--muted); }
+  #grip { margin-top: 4px; padding: 4px 0; cursor: ns-resize; touch-action: none; }
+  #grip::before { content: ''; display: block; border-top: 1px solid var(--line); }
+  #grip:hover::before { border-top-color: var(--blue); }
+  #foot { display: flex; align-items: flex-end; gap: 8px; padding-top: 2px; }
+  #used { flex: 1; max-height: calc(3 * 1.6em); overflow-y: auto; line-height: 1.6; color: var(--muted); }
+  #hist { margin-left: auto; background: none; border: 1px solid var(--line); border-radius: 6px; cursor: pointer; padding: 2px 8px; color: inherit; }
+  #hist.on { color: var(--blue); }
+  button.pick { padding: 8px 12px; cursor: pointer; }
+</style>
+</head>
+<body>
+<div id="query"></div>
+<div id="list"></div>
+<div id="grip" hidden title="끌어서 높이 조절"></div>
+<div id="foot">
+  <div id="used" hidden></div>
+  <button id="hist" title="사용된 단어">⟲</button>
+</div>
+<script type="module" src="panel.js"></script>
+</body>
+</html>

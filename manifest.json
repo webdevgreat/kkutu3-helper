@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "끄투3 헬퍼",
+  "version": "0.2.0",
+  "description": "끄투3·끄투온라인 끝말잇기 제시어에 맞는 단어를 옆 패널에 띄운다",
+  "permissions": ["sidePanel", "storage", "unlimitedStorage", "scripting"],
+  "host_permissions": ["https://kkutu.kr/*", "https://*.kkutu.kr/*"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_title": "끄투3 헬퍼" },
+  "side_panel": { "default_path": "panel.html" },
+  "options_page": "options.html",
+  "content_scripts": [
+    {
+      "matches": ["https://kkutu.kr/*", "https://*.kkutu.kr/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
